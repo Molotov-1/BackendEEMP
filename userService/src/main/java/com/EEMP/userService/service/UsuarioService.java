@@ -1,8 +1,8 @@
 package com.EEMP.userService.service;
-import org.springframework.stereotype.Service;
 
 import com.EEMP.userService.model.Usuario;
 import com.EEMP.userService.repository.UsuarioRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;

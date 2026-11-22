@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Tickets {
+public class Ticket {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,8 +28,8 @@ public class Tickets {
     private Long solicitanteId;
     private Long asignadoId;
 
-    private String prioridad; // BAJA, MEDIA, ALTA, URGENTE
-    private String estado;    // PENDIENTE, REVISADO, ASIGNADO, EN_PROCESO, SOLUCIONADO, CERRADO, CANCELADO
+    private String prioridad;
+    private String estado;
 
     private LocalDateTime fechaCreacion;
     private LocalDateTime fechaActualizacion;
