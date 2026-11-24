@@ -24,6 +24,10 @@ public class UsuarioService {
         return repository.findById(id);
     }
 
+    public Optional<Usuario> findByEmail(String email) {
+        return repository.findByEmail(email);
+    }
+
     public Usuario save(Usuario usuario) {
         return repository.save(usuario);
     }
@@ -33,7 +37,9 @@ public class UsuarioService {
             usuario.setNombre(datos.getNombre());
             usuario.setEmail(datos.getEmail());
             usuario.setCargo(datos.getCargo());
-            usuario.setPassword(datos.getPassword());
+            if (datos.getPassword() != null && !datos.getPassword().isBlank()) {
+                usuario.setPassword(datos.getPassword());
+            }
             usuario.setActivo(datos.isActivo());
             return repository.save(usuario);
         });
@@ -45,5 +51,24 @@ public class UsuarioService {
             return true;
         }
         return false;
+    }
+
+    /** Login simple: email + password */
+    public Optional<Usuario> login(String email, String password) {
+        return repository.findByEmail(email)
+                .filter(u -> u.isActivo())
+                .filter(u -> u.getPassword() != null && u.getPassword().equals(password));
+    }
+
+    /** Registro: evita emails duplicados */
+    public Optional<Usuario> registrar(Usuario usuario) {
+        if (repository.existsByEmail(usuario.getEmail())) {
+            return Optional.empty(); // ya existe
+        }
+        if (usuario.getCargo() == null || usuario.getCargo().isBlank()) {
+            usuario.setCargo("solicitante");
+        }
+        usuario.setActivo(true);
+        return Optional.of(repository.save(usuario));
     }
 }

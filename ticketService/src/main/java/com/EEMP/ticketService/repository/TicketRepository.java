@@ -7,4 +7,6 @@ import java.util.List;
 public interface TicketRepository extends JpaRepository<Ticket, Long> {
     List<Ticket> findBySolicitanteId(Long solicitanteId);
     List<Ticket> findByAsignadoId(Long asignadoId);
+    List<Ticket> findByEstado(String estado);
+    List<Ticket> findByPrioridad(String prioridad);
 }

@@ -30,14 +30,14 @@ public class TicketService {
 
     public Optional<Ticket> update(Long id, Ticket datos) {
         return repository.findById(id).map(ticket -> {
-            ticket.setTitulo(datos.getTitulo());
-            ticket.setDescripcion(datos.getDescripcion());
-            ticket.setCategoriaId(datos.getCategoriaId());
-            ticket.setUbicacionId(datos.getUbicacionId());
-            ticket.setPrioridad(datos.getPrioridad());
-            ticket.setEstado(datos.getEstado());
-            ticket.setAsignadoId(datos.getAsignadoId());
-            ticket.setFotoUrl(datos.getFotoUrl());
+            if (datos.getTitulo() != null) ticket.setTitulo(datos.getTitulo());
+            if (datos.getDescripcion() != null) ticket.setDescripcion(datos.getDescripcion());
+            if (datos.getCategoriaId() != null) ticket.setCategoriaId(datos.getCategoriaId());
+            if (datos.getUbicacionId() != null) ticket.setUbicacionId(datos.getUbicacionId());
+            if (datos.getPrioridad() != null) ticket.setPrioridad(datos.getPrioridad());
+            if (datos.getEstado() != null) ticket.setEstado(datos.getEstado());
+            if (datos.getAsignadoId() != null) ticket.setAsignadoId(datos.getAsignadoId());
+            if (datos.getFotoUrl() != null) ticket.setFotoUrl(datos.getFotoUrl());
             return repository.save(ticket);
         });
     }
@@ -45,6 +45,13 @@ public class TicketService {
     public Optional<Ticket> cambiarEstado(Long id, String nuevoEstado) {
         return repository.findById(id).map(ticket -> {
             ticket.setEstado(nuevoEstado);
+            return repository.save(ticket);
+        });
+    }
+
+    public Optional<Ticket> cambiarPrioridad(Long id, String nuevaPrioridad) {
+        return repository.findById(id).map(ticket -> {
+            ticket.setPrioridad(nuevaPrioridad);
             return repository.save(ticket);
         });
     }
@@ -63,6 +70,10 @@ public class TicketService {
 
     public List<Ticket> findByAsignado(Long id) {
         return repository.findByAsignadoId(id);
+    }
+
+    public List<Ticket> findByEstado(String estado) {
+        return repository.findByEstado(estado);
     }
 
     public boolean delete(Long id) {
